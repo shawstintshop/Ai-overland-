@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CarPlay Apps — 2022 Mercedes Sprinter</title>
+  <meta name="description" content="The best Apple CarPlay apps for a 2022 Mercedes Sprinter van. Tap to install from the App Store and they'll appear in CarPlay automatically." />
+  <meta property="og:title" content="CarPlay Apps — 2022 Mercedes Sprinter" />
+  <meta property="og:description" content="Best CarPlay apps for vanlife and overland travel. One tap to the App Store." />
+  <meta property="og:type" content="website" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style>
+    /* ── Reset & Tokens ───────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #f2f2f7;
+      --surface:     #ffffff;
+      --surface2:    #f2f2f7;
+      --border:      #e5e5ea;
+      --text:        #1c1c1e;
+      --text2:       #636366;
+      --accent:      #007aff;
+      --accent-dark: #0062cc;
+      --danger:      #ff3b30;
+      --green:       #34c759;
+      --yellow:      #ffcc00;
+      --badge-core:  #007aff;
+      --badge-fav:   #ff9500;
+      --badge-rec:   #34c759;
+      --shadow:      0 1px 4px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.06);
+      --radius:      16px;
+      --radius-sm:   10px;
+      --transition:  0.2s ease;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg:      #000000;
+        --surface: #1c1c1e;
+        --surface2:#2c2c2e;
+        --border:  #38383a;
+        --text:    #ffffff;
+        --text2:   #ebebf599;
+        --shadow:  0 1px 4px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.3);
+      }
+    }
+
+    [data-theme="dark"] {
+      --bg:      #000000;
+      --surface: #1c1c1e;
+      --surface2:#2c2c2e;
+      --border:  #38383a;
+      --text:    #ffffff;
+      --text2:   rgba(235,235,245,.6);
+      --shadow:  0 1px 4px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.3);
+    }
+
+    [data-theme="light"] {
+      --bg:      #f2f2f7;
+      --surface: #ffffff;
+      --surface2:#f2f2f7;
+      --border:  #e5e5ea;
+      --text:    #1c1c1e;
+      --text2:   #636366;
+      --shadow:  0 1px 4px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.06);
+    }
+
+    /* ── Base ─────────────────────────────────────────── */
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Sticky Header ────────────────────────────────── */
+    #app-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px 10px;
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 12px;
+    }
+
+    .header-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--text);
+      flex: 1;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    /* ── Icon Buttons ─────────────────────────────────── */
+    .icon-btn {
+      background: var(--surface2);
+      border: none;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      color: var(--text);
+      transition: background var(--transition), transform var(--transition);
+      -webkit-tap-highlight-color: transparent;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:active { transform: scale(0.92); }
+
+    /* ── Search ───────────────────────────────────────── */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--text2);
+    }
+
+    #search-input {
+      width: 100%;
+      padding: 10px 36px 10px 38px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--surface2);
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      transition: box-shadow var(--transition);
+    }
+
+    #search-input::placeholder { color: var(--text2); }
+    #search-input:focus { box-shadow: 0 0 0 3px rgba(0,122,255,.25); }
+
+    #search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--text2);
+      border: none;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--surface);
+      font-size: 0.7rem;
+      font-weight: 700;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #search-clear.visible { display: flex; }
+
+    /* ── Filter Pills ─────────────────────────────────── */
+    .pill-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .pill-row::-webkit-scrollbar { display: none; }
+
+    .pill {
+      flex-shrink: 0;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text2);
+      transition: all var(--transition);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .pill.active, .pill:focus-visible {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .pill:focus-visible { outline: none; }
+
+    /* ── Toggle Row ───────────────────────────────────── */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text2);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 44px;
+      height: 26px;
+    }
+
+    .toggle-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+
+    .toggle-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 13px;
+      background: var(--border);
+      transition: background var(--transition);
+      cursor: pointer;
+    }
+
+    .toggle-track::after {
+      content: '';
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      top: 2px;
+      left: 2px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform var(--transition);
+      box-shadow: 0 1px 4px rgba(0,0,0,.2);
+    }
+
+    .toggle-switch input:checked + .toggle-track { background: var(--accent); }
+    .toggle-switch input:checked + .toggle-track::after { transform: translateX(18px); }
+
+    .header-actions-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .text-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all var(--transition);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .text-btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .text-btn-primary:active { background: var(--accent-dark); transform: scale(0.97); }
+
+    .text-btn-secondary {
+      background: var(--surface2);
+      color: var(--text2);
+    }
+
+    .text-btn-danger {
+      background: rgba(255,59,48,.12);
+      color: var(--danger);
+    }
+
+    .text-btn-secondary:active,
+    .text-btn-danger:active { transform: scale(0.97); }
+
+    /* ── Main Content ─────────────────────────────────── */
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    /* ── Install Banner ───────────────────────────────── */
+    .install-banner {
+      background: linear-gradient(135deg, #0a84ff 0%, #5e5ce6 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 24px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .install-banner strong { display: block; font-size: 1rem; margin-bottom: 4px; }
+
+    /* ── Section ──────────────────────────────────────── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 24px 0 12px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .section-count {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text2);
+      background: var(--surface2);
+      border-radius: 20px;
+      padding: 2px 8px;
+    }
+
+    /* ── Card Grid ────────────────────────────────────── */
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 540px) {
+      .card-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ── App Card ─────────────────────────────────────── */
+    .app-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform var(--transition), box-shadow var(--transition);
+      position: relative;
+      border: 1px solid var(--border);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .app-card:active { transform: scale(0.98); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .app-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--surface2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .card-info { flex: 1; min-width: 0; }
+
+    .card-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .card-desc {
+      font-size: 0.83rem;
+      color: var(--text2);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .badge-category {
+      background: rgba(0,122,255,.12);
+      color: var(--accent);
+    }
+
+    .badge-core {
+      background: var(--badge-core);
+      color: #fff;
+    }
+
+    .badge-fav {
+      background: var(--badge-fav);
+      color: #fff;
+    }
+
+    .badge-recent {
+      background: var(--badge-rec);
+      color: #fff;
+    }
+
+    /* ── Card Actions ─────────────────────────────────── */
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-store {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background var(--transition), transform var(--transition);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-store:active { background: var(--accent-dark); transform: scale(0.97); }
+
+    .btn-copy-link {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface2);
+      color: var(--text2);
+      border: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: background var(--transition), transform var(--transition);
+      -webkit-tap-highlight-color: transparent;
+      flex-shrink: 0;
+    }
+
+    .btn-copy-link:active { transform: scale(0.97); }
+
+    .btn-fav {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--surface2);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      transition: transform var(--transition), background var(--transition);
+      -webkit-tap-highlight-color: transparent;
+      flex-shrink: 0;
+    }
+
+    .btn-fav:active { transform: scale(0.88); }
+    .btn-fav.active { background: rgba(255,149,0,.15); }
+
+    /* ── Empty State ──────────────────────────────────── */
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--text2);
+    }
+
+    .empty-state .empty-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .empty-state p { font-size: 0.95rem; }
+
+    /* ── How-to Section ───────────────────────────────── */
+    .howto {
+      margin-top: 36px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .howto h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .howto ol {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .howto li {
+      font-size: 0.9rem;
+      color: var(--text2);
+      line-height: 1.5;
+    }
+
+    .howto li strong { color: var(--text); }
+
+    /* ── Toast ────────────────────────────────────────── */
+    #toast-container {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: rgba(30,30,30,.92);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 22px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      white-space: nowrap;
+      animation: toastIn 0.25s ease, toastOut 0.3s ease 1.8s forwards;
+      box-shadow: 0 4px 20px rgba(0,0,0,.25);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .toast { background: rgba(255,255,255,.15); backdrop-filter: blur(10px); }
+    }
+
+    [data-theme="dark"] .toast { background: rgba(255,255,255,.15); backdrop-filter: blur(10px); }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.95); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes toastOut {
+      to { opacity: 0; transform: translateY(-6px) scale(0.95); }
+    }
+
+    /* ── Misc ─────────────────────────────────────────── */
+    .visually-hidden {
+      position: absolute;
+      width: 1px; height: 1px;
+      overflow: hidden; clip: rect(0,0,0,0);
+      white-space: nowrap;
+    }
+
+    hr.divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 24px 0 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Sticky Header ─────────────────────────────────── -->
+<header id="app-header" role="banner">
+  <div class="header-top">
+    <h1 class="header-title">🚐 CarPlay Apps</h1>
+    <div class="header-actions">
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle theme">🌙</button>
+    </div>
+  </div>
+
+  <div class="search-wrap" role="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <label class="visually-hidden" for="search-input">Search apps</label>
+    <input type="search" id="search-input" placeholder="Search apps…" autocomplete="off" spellcheck="false" />
+    <button id="search-clear" aria-label="Clear search">✕</button>
+  </div>
+
+  <div class="pill-row" id="category-pills" role="group" aria-label="Filter by category">
+    <button class="pill active" data-cat="all">All</button>
+  </div>
+
+  <div class="toggle-row">
+    <label class="toggle-label" for="fav-only-toggle">
+      <span class="toggle-switch">
+        <input type="checkbox" id="fav-only-toggle" role="switch" aria-label="Show favorites only" />
+        <span class="toggle-track"></span>
+      </span>
+      ⭐ Favorites only
+    </label>
+    <label class="toggle-label" for="essentials-toggle">
+      <span class="toggle-switch">
+        <input type="checkbox" id="essentials-toggle" role="switch" aria-label="Show installed essentials only" />
+        <span class="toggle-track"></span>
+      </span>
+      📌 Essentials only
+    </label>
+  </div>
+
+  <div class="header-actions-row">
+    <button class="text-btn text-btn-primary" id="copy-all-btn" aria-label="Copy all app links">📋 Copy all links</button>
+    <button class="text-btn text-btn-danger" id="reset-btn" aria-label="Reset all saved data">🗑 Reset data</button>
+  </div>
+</header>
+
+<!-- ── Main Content ───────────────────────────────────── -->
+<main id="main-content" role="main">
+  <div class="install-banner" role="note">
+    <strong>📱 Install on iPhone → CarPlay auto-loads apps</strong>
+    Install these apps on your iPhone. When you connect to the Sprinter's CarPlay screen, they appear automatically. Go to Settings → General → CarPlay → Customize to reorder or unhide.
+  </div>
+
+  <div id="sections-root"></div>
+
+  <section class="howto" aria-labelledby="howto-heading">
+    <h2 id="howto-heading">🚐 How to use in the van</h2>
+    <ol>
+      <li><strong>Step 1:</strong> Install these apps on your iPhone.</li>
+      <li><strong>Step 2:</strong> Connect iPhone to CarPlay in the Sprinter via USB or wireless.</li>
+      <li><strong>Step 3:</strong> Open <strong>Settings → General → CarPlay → Customize</strong> if an app does not appear.</li>
+    </ol>
+  </section>
+</main>
+
+<!-- ── Toast Container ───────────────────────────────── -->
+<div id="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+<script>
+/* ── App Data ──────────────────────────────────────────── */
+const APPS = [
+  {
+    id: 'google-maps',
+    name: 'Google Maps',
+    desc: 'Best all-around navigation and traffic.',
+    category: 'Navigation',
+    icon: '🗺️',
+    link: 'https://apps.apple.com/app/id585027354',
+    core: true,
+  },
+  {
+    id: 'waze',
+    name: 'Waze',
+    desc: 'Hazard alerts, police alerts, and live traffic.',
+    category: 'Navigation',
+    icon: '🚦',
+    link: 'https://apps.apple.com/app/id323229106',
+    core: false,
+  },
+  {
+    id: 'apple-maps',
+    name: 'Apple Maps',
+    desc: 'Clean native routing and Siri integration.',
+    category: 'Navigation',
+    icon: '📍',
+    link: 'https://apps.apple.com/app/id915056765',
+    core: false,
+  },
+  {
+    id: 'spotify',
+    name: 'Spotify',
+    desc: 'Best playlists and broad music support.',
+    category: 'Music / Audio',
+    icon: '🎵',
+    link: 'https://apps.apple.com/app/id324684580',
+    core: true,
+  },
+  {
+    id: 'apple-music',
+    name: 'Apple Music',
+    desc: 'Native Apple music integration.',
+    category: 'Music / Audio',
+    icon: '🎶',
+    link: 'https://apps.apple.com/app/id1108187390',
+    core: true,
+  },
+  {
+    id: 'youtube-music',
+    name: 'YouTube Music',
+    desc: 'Strong recommendations and music discovery.',
+    category: 'Music / Audio',
+    icon: '▶️',
+    link: 'https://apps.apple.com/app/id1017492454',
+    core: false,
+  },
+  {
+    id: 'audible',
+    name: 'Audible',
+    desc: 'Audiobooks for long drives.',
+    category: 'Music / Audio',
+    icon: '📚',
+    link: 'https://apps.apple.com/app/id379693831',
+    core: false,
+  },
+  {
+    id: 'whatsapp',
+    name: 'WhatsApp',
+    desc: 'Voice-friendly messaging on the road.',
+    category: 'Messaging / Communication',
+    icon: '💬',
+    link: 'https://apps.apple.com/app/id310633997',
+    core: false,
+  },
+  {
+    id: 'zoom',
+    name: 'Zoom',
+    desc: 'Quick meeting access when parked.',
+    category: 'Messaging / Communication',
+    icon: '📹',
+    link: 'https://apps.apple.com/app/id546505307',
+    core: false,
+  },
+  {
+    id: 'ioverlander',
+    name: 'iOverlander',
+    desc: 'Great for overland and van camping spots.',
+    category: 'Camping / Vanlife',
+    icon: '⛺',
+    link: 'https://apps.apple.com/app/id894352689',
+    core: true,
+  },
+  {
+    id: 'the-dyrt',
+    name: 'The Dyrt',
+    desc: 'Campground reviews and trip planning.',
+    category: 'Camping / Vanlife',
+    icon: '🏕️',
+    link: 'https://apps.apple.com/app/id1187626329',
+    core: false,
+  },
+  {
+    id: 'hipcamp',
+    name: 'Hipcamp',
+    desc: 'Private campsites and unique stays.',
+    category: 'Camping / Vanlife',
+    icon: '🌲',
+    link: 'https://apps.apple.com/app/id1440066037',
+    core: false,
+  },
+  {
+    id: 'gasbuddy',
+    name: 'GasBuddy',
+    desc: 'Find fuel prices nearby.',
+    category: 'Fuel / Parking',
+    icon: '⛽',
+    link: 'https://apps.apple.com/app/id406719683',
+    core: true,
+  },
+  {
+    id: 'spothero',
+    name: 'SpotHero',
+    desc: 'Reserve parking in crowded areas.',
+    category: 'Fuel / Parking',
+    icon: '🅿️',
+    link: 'https://apps.apple.com/app/id499097243',
+    core: false,
+  },
+  {
+    id: 'osmand',
+    name: 'OsmAnd',
+    desc: 'Offline maps for remote areas.',
+    category: 'Offline / Overland Maps',
+    icon: '🗾',
+    link: 'https://apps.apple.com/app/id934850257',
+    core: true,
+  },
+  {
+    id: 'overcast',
+    name: 'Overcast',
+    desc: 'Best podcast listening experience.',
+    category: 'Podcasts / Radio',
+    icon: '🎙️',
+    link: 'https://apps.apple.com/app/id888422857',
+    core: false,
+  },
+  {
+    id: 'tunein',
+    name: 'TuneIn Radio',
+    desc: 'Live radio, news, and stations.',
+    category: 'Podcasts / Radio',
+    icon: '📻',
+    link: 'https://apps.apple.com/app/id418987775',
+    core: false,
+  },
+];
+
+const CORE_IDS = APPS.filter(a => a.core).map(a => a.id);
+const CATEGORIES = [...new Set(APPS.map(a => a.category))];
+
+/* ── State ─────────────────────────────────────────────── */
+const LS = {
+  get: (k, fallback) => { try { const v = localStorage.getItem(k); return v !== null ? JSON.parse(v) : fallback; } catch { return fallback; } },
+  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+
+const state = {
+  theme:       LS.get('cp_theme', 'auto'),      // 'auto' | 'light' | 'dark'
+  search:      LS.get('cp_search', ''),
+  activeCats:  LS.get('cp_cats', []),            // [] = all
+  favOnly:     LS.get('cp_fav_only', false),
+  esOnly:      LS.get('cp_es_only', false),
+  favorites:   new Set(LS.get('cp_favorites', [])),
+  recent:      LS.get('cp_recent', []),          // ordered list of app ids
+};
+
+function saveState() {
+  LS.set('cp_theme', state.theme);
+  LS.set('cp_search', state.search);
+  LS.set('cp_cats', state.activeCats);
+  LS.set('cp_fav_only', state.favOnly);
+  LS.set('cp_es_only', state.esOnly);
+  LS.set('cp_favorites', [...state.favorites]);
+  LS.set('cp_recent', state.recent);
+}
+
+/* ── Theme ─────────────────────────────────────────────── */
+function applyTheme() {
+  const html = document.documentElement;
+  const btn  = document.getElementById('theme-toggle');
+  if (state.theme === 'dark') {
+    html.setAttribute('data-theme', 'dark');
+    if (btn) btn.textContent = '☀️';
+  } else if (state.theme === 'light') {
+    html.setAttribute('data-theme', 'light');
+    if (btn) btn.textContent = '🌙';
+  } else {
+    html.removeAttribute('data-theme');
+    if (btn) btn.textContent = window.matchMedia('(prefers-color-scheme: dark)').matches ? '☀️' : '🌙';
+  }
+}
+
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+    || (!document.documentElement.hasAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  state.theme = isDark ? 'light' : 'dark';
+  saveState();
+  applyTheme();
+  showToast(isDark ? '☀️ Light mode' : '🌙 Dark mode');
+}
+
+/* ── Toast ─────────────────────────────────────────────── */
+function showToast(msg) {
+  const container = document.getElementById('toast-container');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  el.setAttribute('role', 'status');
+  container.appendChild(el);
+  setTimeout(() => el.remove(), 2200);
+}
+
+/* ── Clipboard ─────────────────────────────────────────── */
+async function copyText(text, msg) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    showToast(msg || '✅ Copied!');
+  } catch {
+    showToast('❌ Copy failed');
+  }
+}
+
+/* ── Filter Logic ──────────────────────────────────────── */
+function filterApps(apps) {
+  const q = state.search.toLowerCase().trim();
+  return apps.filter(app => {
+    if (state.favOnly && !state.favorites.has(app.id)) return false;
+    if (state.esOnly && !app.core) return false;
+    if (state.activeCats.length > 0 && !state.activeCats.includes(app.category)) return false;
+    if (q && !app.name.toLowerCase().includes(q) && !app.desc.toLowerCase().includes(q) && !app.category.toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+
+/* ── Recently opened helpers ───────────────────────────── */
+function recordOpened(appId) {
+  state.recent = [appId, ...state.recent.filter(id => id !== appId)].slice(0, 6);
+  saveState();
+  render();
+}
+
+/* ── Card renderer ─────────────────────────────────────── */
+function createCard(app, { showCore = false, showFav = false, showRecent = false } = {}) {
+  const isFav    = state.favorites.has(app.id);
+  const isRecent = state.recent.includes(app.id);
+  const isCore   = app.core;
+
+  const card = document.createElement('article');
+  card.className = 'app-card';
+  card.dataset.id = app.id;
+
+  // Badges
+  const badges = [];
+  if (showCore && isCore) badges.push(`<span class="badge badge-core" aria-label="Core app">Core</span>`);
+  if (showFav  && isFav)  badges.push(`<span class="badge badge-fav"  aria-label="Favorited">Fav</span>`);
+  if (showRecent && isRecent) badges.push(`<span class="badge badge-recent" aria-label="Recently opened">Recent</span>`);
+  badges.push(`<span class="badge badge-category">${escHtml(app.category)}</span>`);
+
+  card.innerHTML = `
+    <div class="card-top">
+      <div class="app-icon" aria-hidden="true">${app.icon}</div>
+      <div class="card-info">
+        <div class="card-name">${escHtml(app.name)}</div>
+        <div class="card-desc">${escHtml(app.desc)}</div>
+      </div>
+    </div>
+    <div class="card-meta">${badges.join('')}</div>
+    <div class="card-actions">
+      <a class="btn-store"
+         href="${escHtml(app.link)}"
+         data-action="open"
+         data-id="${app.id}"
+         aria-label="Open ${escHtml(app.name)} in App Store"
+         rel="noopener noreferrer">
+        ⬇️ Open in App Store
+      </a>
+      <button class="btn-copy-link"
+              data-action="copy"
+              data-id="${app.id}"
+              aria-label="Copy App Store link for ${escHtml(app.name)}">
+        🔗
+      </button>
+      <button class="btn-fav ${isFav ? 'active' : ''}"
+              data-action="fav"
+              data-id="${app.id}"
+              aria-pressed="${isFav}"
+              aria-label="${isFav ? 'Remove from favorites' : 'Add to favorites'}: ${escHtml(app.name)}">
+        ${isFav ? '⭐' : '☆'}
+      </button>
+    </div>
+  `;
+
+  return card;
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ── Section builder ───────────────────────────────────── */
+function buildSection(title, apps, opts = {}) {
+  if (apps.length === 0) return null;
+
+  const section = document.createElement('section');
+  section.setAttribute('aria-labelledby', `section-${title.replace(/\W+/g,'-')}`);
+
+  const header = document.createElement('div');
+  header.className = 'section-header';
+  header.innerHTML = `
+    <h2 class="section-title" id="section-${title.replace(/\W+/g,'-')}">${escHtml(title)}</h2>
+    <span class="section-count" aria-label="${apps.length} apps">${apps.length}</span>
+  `;
+  section.appendChild(header);
+
+  const grid = document.createElement('div');
+  grid.className = 'card-grid';
+  apps.forEach(app => grid.appendChild(createCard(app, opts)));
+  section.appendChild(grid);
+
+  return section;
+}
+
+/* ── Main Render ───────────────────────────────────────── */
+function render() {
+  const root = document.getElementById('sections-root');
+  root.innerHTML = '';
+
+  const filtered = filterApps(APPS);
+  const filteredIds = new Set(filtered.map(a => a.id));
+
+  const isFiltering = state.search.trim() || state.activeCats.length > 0 || state.favOnly || state.esOnly;
+
+  // ─ Pinned Core section (always show when not filtered away)
+  const coreApps = APPS.filter(a => a.core && filteredIds.has(a.id));
+  const coreSection = buildSection('⭐ Install Core Set', coreApps, { showCore: true });
+  if (coreSection) root.appendChild(coreSection);
+
+  // ─ Favorites section
+  const favApps = [...state.favorites]
+    .map(id => APPS.find(a => a.id === id))
+    .filter(a => a && filteredIds.has(a.id));
+  if (favApps.length > 0) {
+    const favSection = buildSection('❤️ Favorites', favApps, { showFav: true });
+    if (favSection) root.appendChild(favSection);
+  }
+
+  // ─ Recently opened section
+  const recentApps = state.recent
+    .map(id => APPS.find(a => a.id === id))
+    .filter(a => a && filteredIds.has(a.id));
+  if (recentApps.length > 0) {
+    const recentSection = buildSection('🕐 Recently Opened', recentApps, { showRecent: true });
+    if (recentSection) root.appendChild(recentSection);
+  }
+
+  // ─ All Categories
+  const categoriesToShow = state.activeCats.length > 0 ? state.activeCats : CATEGORIES;
+
+  categoriesToShow.forEach(cat => {
+    const catApps = filtered.filter(a => a.category === cat);
+    if (catApps.length === 0) return;
+    const s = buildSection(cat, catApps, { showCore: true, showFav: true, showRecent: true });
+    if (s) root.appendChild(s);
+  });
+
+  // ─ Empty state
+  if (filtered.length === 0) {
+    root.innerHTML = `
+      <div class="empty-state" role="status">
+        <div class="empty-icon">🔍</div>
+        <p>No apps match your search.<br>Try a different term or clear the filters.</p>
+      </div>
+    `;
+  }
+}
+
+/* ── Pill renderer ─────────────────────────────────────── */
+function renderPills() {
+  const container = document.getElementById('category-pills');
+  container.innerHTML = '';
+
+  const allBtn = document.createElement('button');
+  allBtn.className = 'pill' + (state.activeCats.length === 0 ? ' active' : '');
+  allBtn.dataset.cat = 'all';
+  allBtn.textContent = 'All';
+  allBtn.setAttribute('aria-pressed', state.activeCats.length === 0 ? 'true' : 'false');
+  container.appendChild(allBtn);
+
+  CATEGORIES.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'pill' + (state.activeCats.includes(cat) ? ' active' : '');
+    btn.dataset.cat = cat;
+    btn.textContent = cat;
+    btn.setAttribute('aria-pressed', state.activeCats.includes(cat) ? 'true' : 'false');
+    container.appendChild(btn);
+  });
+}
+
+/* ── Event Delegation ──────────────────────────────────── */
+document.getElementById('sections-root').addEventListener('click', e => {
+  const btn = e.target.closest('[data-action]');
+  if (!btn) return;
+
+  const action = btn.dataset.action;
+  const appId  = btn.dataset.id;
+  const app    = APPS.find(a => a.id === appId);
+  if (!app) return;
+
+  if (action === 'open') {
+    recordOpened(appId);
+    showToast(`🚀 Opening ${app.name} in App Store…`);
+    // anchor handles navigation
+  }
+
+  if (action === 'copy') {
+    e.preventDefault();
+    copyText(app.link, `🔗 Copied link for ${app.name}`);
+  }
+
+  if (action === 'fav') {
+    e.preventDefault();
+    const isFav = state.favorites.has(appId);
+    if (isFav) {
+      state.favorites.delete(appId);
+      showToast(`☆ Removed ${app.name} from favorites`);
+    } else {
+      state.favorites.add(appId);
+      showToast(`⭐ Added ${app.name} to favorites`);
+    }
+    saveState();
+    render();
+  }
+});
+
+/* ── Search ─────────────────────────────────────────────── */
+const searchInput = document.getElementById('search-input');
+const searchClear = document.getElementById('search-clear');
+
+searchInput.value = state.search;
+searchInput.addEventListener('input', () => {
+  state.search = searchInput.value;
+  searchClear.classList.toggle('visible', state.search.length > 0);
+  saveState();
+  render();
+});
+
+searchClear.addEventListener('click', () => {
+  state.search = '';
+  searchInput.value = '';
+  searchClear.classList.remove('visible');
+  saveState();
+  render();
+  searchInput.focus();
+});
+
+if (state.search.length > 0) searchClear.classList.add('visible');
+
+/* ── Category Pills ─────────────────────────────────────── */
+document.getElementById('category-pills').addEventListener('click', e => {
+  const btn = e.target.closest('.pill');
+  if (!btn) return;
+  const cat = btn.dataset.cat;
+  if (cat === 'all') {
+    state.activeCats = [];
+  } else {
+    const idx = state.activeCats.indexOf(cat);
+    if (idx > -1) {
+      state.activeCats.splice(idx, 1);
+    } else {
+      state.activeCats.push(cat);
+    }
+  }
+  saveState();
+  renderPills();
+  render();
+});
+
+/* ── Toggles ────────────────────────────────────────────── */
+const favToggle = document.getElementById('fav-only-toggle');
+const esToggle  = document.getElementById('essentials-toggle');
+
+favToggle.checked = state.favOnly;
+esToggle.checked  = state.esOnly;
+
+favToggle.addEventListener('change', () => {
+  state.favOnly = favToggle.checked;
+  saveState();
+  render();
+});
+
+esToggle.addEventListener('change', () => {
+  state.esOnly = esToggle.checked;
+  saveState();
+  render();
+});
+
+/* ── Copy All ───────────────────────────────────────────── */
+document.getElementById('copy-all-btn').addEventListener('click', () => {
+  const text = APPS.map(a => `${a.name} - ${a.link}`).join('\n');
+  copyText(text, '📋 Copied all app links!');
+});
+
+/* ── Reset ──────────────────────────────────────────────── */
+document.getElementById('reset-btn').addEventListener('click', () => {
+  if (!confirm('Reset all saved data (favorites, recents, theme, filters)?')) return;
+  state.theme      = 'auto';
+  state.search     = '';
+  state.activeCats = [];
+  state.favOnly    = false;
+  state.esOnly     = false;
+  state.favorites  = new Set();
+  state.recent     = [];
+  saveState();
+  searchInput.value = '';
+  searchClear.classList.remove('visible');
+  favToggle.checked = false;
+  esToggle.checked  = false;
+  applyTheme();
+  renderPills();
+  render();
+  showToast('🗑 All data reset');
+});
+
+/* ── Theme Toggle ───────────────────────────────────────── */
+document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+
+/* ── Init ───────────────────────────────────────────────── */
+applyTheme();
+renderPills();
+render();
+</script>
+</body>
+</html>
